@@ -50,6 +50,30 @@ dados_sem_ligas_desnecessarias = dados.query('@ligas_desnecessarias not in `Des 
 #print(dados_sem_ligas_desnecessarias.head(10))
 
 #porcentagem dos passes chave totais em cada uma das ligas, organizada em ordem alfabetica
-print(dados_sem_ligas_desnecessarias['Des C'].value_counts(normalize=True).to_frame().sort_values('Des C'))
+#print(dados_sem_ligas_desnecessarias['Des C'].value_counts(normalize=True).to_frame().sort_values('Des C'))
+
+#Criação de uma nova coluna, concatenando as informações já existentes
+dados_sem_ligas_desnecessarias['Descrição do atleta'] = dados_sem_ligas_desnecessarias['Crt'] + \
+                                                        ' no ' + dados_sem_ligas_desnecessarias['M Des']
+
+"""criação de uma coluna de peso para calculo futuro
+dados_sem_ligas_desnecessarias['Peso da Liga'] = dados_sem_ligas_desnecessarias['Des C'].apply(lambda x: 0.88 if x == "Série B" else 1.00)
+print(dados_sem_ligas_desnecessarias)"""
+
+#upgrade na ideia anterior
+pesos = {
+    'Série A': 1.00,               # Referência (Brasil)
+    'Primera División': 0.94,      # Argentina
+    'LigaPro Serie A': 0.90,       # Equador
+    'Série B': 0.88,               # Segunda divisão do Brasil
+    'Liga AUF Uruguaya': 0.86,     # Uruguai
+    'Liga 1': 0.82,                # Peru
+    'División Profesional': 0.80   # Bolívia
+}
+
+dados_sem_ligas_desnecessarias['Peso da Liga'] = dados_sem_ligas_desnecessarias['Des C'].map(pesos).fillna(0.75) # Valor padrão caso apareça alguma liga fora da lista
+print(dados_sem_ligas_desnecessarias)
+
+
 
 
