@@ -72,8 +72,32 @@ pesos = {
 }
 
 dados_sem_ligas_desnecessarias['Peso da Liga'] = dados_sem_ligas_desnecessarias['Des C'].map(pesos).fillna(0.75) # Valor padrão caso apareça alguma liga fora da lista
-print(dados_sem_ligas_desnecessarias)
 
+#retorna se a linha possui o valor referenciado. se = false, nao tem, true = tem
+#print(dados_sem_ligas_desnecessarias['Crt'] == 'BRA')
 
+#retorna apenas as linhas, agora em um dataframe com todas as informações, apenas da informação referenciada
+#print(dados_sem_ligas_desnecessarias[dados_sem_ligas_desnecessarias['Crt'].isin(['BRA', 'ARG'])])
+
+#com o .loc, se selecionam apenas a colunas que devem ser mostradas
+#print(dados_sem_ligas_desnecessarias.loc[dados_sem_ligas_desnecessarias['Crt'].isin(['BRA', 'ARG']), 'Distância':'M Des'])
+
+'''no processo de redução dos dados, uma coluna se tornar inutil, o .drop é útil para isso
+dados_arg_e_bra = dados_sem_ligas_desnecessarias[dados_sem_ligas_desnecessarias['Crt'].isin(['BRA', 'ARG'])]
+dados_arg_e_bra = dados_arg_e_bra.drop(columns= 'Crt')
+print(dados_arg_e_bra)
+'''
+
+'''retorna o agrupamento de cada dado que se repete nas ligas, e o endereço em que estão
+print(dados_sem_ligas_desnecessarias.groupby('Des C').groups)
+'''
+
+'''retorna um dataframe apenas com as linha do grupo seleciondao, no caso, o da serie a
+print(dados_sem_ligas_desnecessarias.groupby('Des C').get_group('Série A'))
+'''
+
+'''retorna a soma de uma coluna especifica, com base no agrupamento definido
+print(dados_sem_ligas_desnecessarias.groupby('Des C')[['T Desa']].sum())
+'''
 
 
