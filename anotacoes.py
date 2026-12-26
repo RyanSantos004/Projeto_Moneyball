@@ -96,8 +96,28 @@ print(dados_sem_ligas_desnecessarias.groupby('Des C').groups)
 print(dados_sem_ligas_desnecessarias.groupby('Des C').get_group('Série A'))
 '''
 
-'''retorna a soma de uma coluna especifica, com base no agrupamento definido
-print(dados_sem_ligas_desnecessarias.groupby('Des C')[['T Desa']].sum())
+#retorna a soma de uma coluna especifica, com base no agrupamento definido
+dados_soma_idades = dados_sem_ligas_desnecessarias.groupby(['Crt', 'Des C'])[['T Desa']].sum()
+
+#retorna a soma total com base no indice indicado
+#print(dados_soma_idades.xs('ARG', level = 0))
+
+#retorna o maior valor da operação anterior
+#print(dados_soma_idades.xs('ARG', level = 0).max())
+
+#retorna, com base na coluna "0", em qual liga a soma das idades é a maior (idmax)
+#print(dados_soma_idades.groupby(level=0).idxmax())
+
+#retorna, ao invés do nome da liga, o valor da soma
+#print(dados_soma_idades.groupby(level=0).max())
+
+'''processo de agrupamento de todas as informações anteriores
+valor_soma_das_idades = dados_soma_idades.groupby(level=0).max() #apenas os valores
+tabela_sumarizada = dados_soma_idades.groupby(level=0).idxmax()
+tabela_sumarizada.insert(1, 'Soma das idades', valor_soma_das_idades)
+print(tabela_sumarizada)
 '''
 
+print(dados_sem_ligas_desnecessarias)
 
+#dados_sem_ligas_desnecessarias(['Des C', ''])[['T Des']]
