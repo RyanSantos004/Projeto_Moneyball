@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt #gera graficos
+import plotly.express as px
 
 url = r'C:\Users\ryans\OneDrive\Documentos\Sports Interactive\Football Manager 27\FM27PlayerExport by vinteset\Exports CSV\recrutamento_base_de_dados_de_jogadores_export_20261213_201801.csv'
 
@@ -117,6 +118,10 @@ tabela_sumarizada = dados_soma_idades.groupby(level=0).idxmax()
 tabela_sumarizada.insert(1, 'Soma das idades', valor_soma_das_idades)
 print(tabela_sumarizada)
 '''
+
+'''remover texto de uma coluna especifica
+dados_sem_ligas_desnecessarias['Col19'].replace('\,', '', regex = True)
+dados_sem_virgula = dados_sem_ligas_desnecessarias'''
 
 print(dados_sem_ligas_desnecessarias)
 
