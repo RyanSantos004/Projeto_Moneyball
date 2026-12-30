@@ -1,10 +1,6 @@
 import pandas as pd
 from pesos_ligas import pesos
 
-url = "estatisticas_comp_extraidas_do_fm27.csv"
-
-dados = pd.read_csv(url, sep=';')
-
 #função para normalizar estatisticas onde quanto maior o número, melhor.
 def normalizar_notas_estatistica_positiva(estatistica_escolhida):
     minimo = estatistica_escolhida.min()
@@ -67,12 +63,3 @@ def calcular_nota_final(df, pesos):
     for coluna_nota, peso in pesos.items():
         nota_final += df[coluna_nota] * peso
     return nota_final
-
-#função para criar um data frame reduzido, apenas com as informações necessarias
-def formatar_df_zagueiros(dados):
-    df = dados.copy()
-    colunas_iniciais = df.loc[:, 'Jogador': 'Salário'] #colunas inicias com as informações do jogador
-    colunas_finais = df.loc[:, 'Jogos Completos': 'Nota Final'] #colunas finais com as notas das estatisticas
-    df_unido = pd.concat([colunas_iniciais, colunas_finais], axis=1) #união das colunas escolhidas
-    df_unido = df.sort_values(by="Nota Final", ascending=False).reset_index(drop=True) #ordenação em ordem decrescente do data frame com base na coluna nota final
-    return df_unido
