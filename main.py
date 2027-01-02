@@ -14,11 +14,17 @@ dados_completos_zagueiros = carregador.carregar_arquivo("estatisticas_comp_extra
 
 dados_goleiros = notas.identificar_posicao(dados_completos_goleiros, 'goleiro')
 dados_zagueiros = notas.identificar_posicao(dados_completos_zagueiros, 'zagueiro')
+dados_laterais = notas.identificar_posicao(dados_completos_zagueiros, 'lateral')
+dados_volantes = notas.identificar_posicao(dados_completos_zagueiros, 'volante')
+dados_box_to_box = notas.identificar_posicao(dados_completos_zagueiros, 'box-to-box')
+dados_armador = notas.identificar_posicao(dados_completos_zagueiros, 'armador')
+dados_pontas = notas.identificar_posicao(dados_completos_zagueiros, 'ponta')
+dados_avancados = notas.identificar_posicao(dados_completos_zagueiros, 'avançado')
 
-dados_goleiros = exibir.formata_tabela_por_posicao(dados_goleiros)
-exibir.exibir_tabela(dados_goleiros)
+dados_avancados = exibir.formata_tabela_por_posicao(dados_avancados)
+exibir.exibir_tabela(dados_avancados)
 
 #grafico_zag = px.scatter(data_frame = dados_zagueiros.head(30), x = '% Cabeceios Certos', y = '% Desarmes Certos', text = 'Jogador', size = 'Nota Final')
 #grafico_zag.show()
-#dados_goleiros.to_csv('dados_completos_dev.csv', index=False, sep=';')
+#dados_pontas.to_csv('dados_completos_dev.csv', index=False, sep=';')
 
